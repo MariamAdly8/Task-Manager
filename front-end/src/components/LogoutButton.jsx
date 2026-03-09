@@ -1,5 +1,6 @@
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
 
 export default function LogoutButton() {
   const { dispatch } = useAuth();
@@ -11,9 +12,14 @@ export default function LogoutButton() {
   };
 
   return (
-    <button className="btn btn-outline-danger" onClick={onLogout}>
+    <motion.button
+      whileHover={{ y: -1 }}
+      whileTap={{ scale: 0.99 }}
+      className="btn btn-outline-danger"
+      onClick={onLogout}
+    >
       Logout
-    </button>
+    </motion.button>
   );
 }
 
